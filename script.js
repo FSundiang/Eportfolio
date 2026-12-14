@@ -706,3 +706,35 @@ function showToast(msg) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toast.classList.remove('show'), 3500);
 }
+
+/* ----------------------------------------------------------
+   MEDIA: project video thumbnails
+   · portrait videos get the full frame (object-fit: contain)
+   · autoplay only while on screen (saves battery / data on phones)
+---------------------------------------------------------- */
+(function initThumbVideos() {
+  const vids = $$('.project-thumb video');
+  if (!vids.length) return;
+
+  const markOrientation = v => {
+    if (v.videoWidth && v.videoHeight) v.classList.toggle('is-portrait', v.videoHeight > v.videoWidth);
+  };
+  vids.forEach(v => {
+    v.muted = true; v.playsInline = true;
+    if (v.readyState >= 1) markOrientation(v);
+    v.addEventListener('loadedmetadata', () => markOrientation(v));
+  });
+
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      const v = en.target;
+      if (en.isIntersecting && !prefersReduced()) {
+        const p = v.play(); if (p && p.catch) p.catch(() => {});
+      } else {
+        v.pause();
+      }
+    });
+  }, { threshold: 0.25 });
+  vids.forEach(v => io.observe(v));
+})();

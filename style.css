@@ -1,13 +1,13 @@
 :root {
   /* Palette — Squarespace "Createmor" earthy set */
-  --golden-batter:       #aa9672;
+  --golden-batter:       #E8D1A7;
   --toasted-caramel:     #84592B;
   --spiced-wine:         #743014;
   --olive-harvest:       #9D9167;
   --cowhide-cocoa:       #442D1C;
 
   /* Backgrounds */
-  --bg:                  #aa9672;                 /* Golden Batter */
+  --bg:                  #E8D1A7;                 /* Golden Batter */
   --bg-secondary:        #DEC495;
   --surface:             #F2E3C4;
   --surface-glass:       rgba(250,241,221,0.55);
@@ -18,7 +18,7 @@
   --accent-primary:      #743014;
   --accent-secondary:    #84592B;                 /* Toasted Caramel */
   --accent-soft:         #743014;
-  --on-accent:           #aa9672;                 /* text on wine buttons */
+  --on-accent:           #E8D1A7;                 /* text on wine buttons */
 
   /* Text */
   --text-primary:        #442D1C;                 /* Cowhide Cocoa */
@@ -387,7 +387,7 @@ main .reveal {
   font-size: .78rem; font-weight: 500; letter-spacing: .3px;
   padding: 5px 14px; border-radius: 6px;
   color: var(--text-muted);
-  background: var(--surface-glass);
+  background: var(--surface);
   border: 1px solid var(--border);
 }
 .hero-role-sep { color: rgba(68,45,28,.32); font-size: .9rem; }
@@ -851,12 +851,12 @@ main .reveal {
   backdrop-filter: blur(4px);
 }
 .status-live {
-  background: rgba(157,145,103,.40);
+  background: rgba(232,209,167,.92);
   border: 1px solid rgba(90,82,48,.55);
   color: #4A4426;
 }
 .status-wip {
-  background: rgba(232,209,167,.80);
+  background: rgba(232,209,167,.92);
   border: 1px solid rgba(116,48,20,.45);
   color: var(--accent);
 }
@@ -1239,4 +1239,78 @@ button.proj-btn.proj-btn-secondary { border: 1px solid var(--border); }
   #cursor, #cursor-ring, canvas { display: none !important; }
   body.has-cursor, body.has-cursor * { cursor: auto !important; }
   .scene { cursor: default; }
+}
+
+/* ----------------------------------------------------------------
+   17. MEDIA FIXES — images / video on tablet & mobile
+---------------------------------------------------------------- */
+/* width/height attributes in the HTML must never fix the box on narrow screens */
+img, video { height: auto; }
+
+/* Lightbox: keep true proportions, never stretch (was fixed at 880x600 attrs) */
+.lightbox-content { max-width: 92vw; max-height: 92vh; max-height: 92dvh; display: flex; flex-direction: column; }
+.lightbox-img, .lightbox-video {
+  width: auto; height: auto;
+  max-width: 92vw;
+  max-height: 80vh; max-height: 80dvh;
+  object-fit: contain;
+  margin: 0 auto;
+}
+.lightbox-video { background: #000; }
+.lightbox-caption { flex-shrink: 0; }
+
+/* Certificates: explicit ratio so the HTML height attribute can't squash/stretch */
+.cert-image { height: auto; aspect-ratio: 310 / 148; }
+
+/* Portrait (phone-recording) videos: show the whole frame instead of a cropped strip */
+.project-thumb video.project-thumb-img.is-portrait { object-fit: contain; background: var(--cowhide-cocoa); }
+
+/* Touch devices have no hover: make the preview affordance always visible */
+@media (hover: none) {
+  .thumb-preview-hint {
+    inset: auto 10px 10px auto;
+    width: auto; height: auto;
+    padding: 5px 12px; border-radius: 100px;
+    background: rgba(68,45,28,.74); color: #F6EBD3;
+    font-size: .72rem; letter-spacing: .3px;
+    opacity: 1;
+  }
+}
+
+/* ── Tablet ── */
+@media (max-width: 1024px) {
+  .avatar-card-main { right: -6px;  bottom: -18px; transform: translateZ(50px); }
+  .avatar-card-mini { left: -6px;   top: -14px;    transform: translateZ(60px); }
+  .avatar-card { padding: 9px 13px; }
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  /* portrait scales with the screen instead of fixed px, always 4:5 */
+  .avatar-wrap { width: min(270px, 70vw); height: auto; aspect-ratio: 4 / 5; }
+  .avatar-card { padding: 7px 11px; gap: 8px; max-width: 78%; }
+  .avatar-card-main { right: -4px; bottom: -14px; transform: translateZ(36px); }
+  .avatar-card-mini { left: -4px;  top: -12px;    transform: translateZ(44px); }
+  .ac-label { font-size: .6rem; }
+  .ac-value { font-size: .74rem; }
+  .scene-hint { margin-top: 44px; }
+
+  /* less aggressive cropping of screenshots / certificates */
+  .project-thumb { aspect-ratio: 16 / 10; }
+  .cert-image    { aspect-ratio: 16 / 10; }
+
+  .lightbox-close { top: 12px; right: 12px; width: 40px; height: 40px; z-index: 2; }
+  .lightbox-img, .lightbox-video { max-width: 94vw; max-height: 74vh; max-height: 74dvh; }
+}
+
+/* ── Short landscape phones ── */
+@media (max-height: 500px) and (orientation: landscape) {
+  .lightbox-img, .lightbox-video { max-height: 70vh; max-height: 70dvh; max-width: 80vw; }
+  .lightbox-caption { padding: 6px; }
+}
+
+/* ── Small phones ── */
+@media (max-width: 380px) {
+  .avatar-wrap { width: min(240px, 68vw); }
+  .avatar-card-main .ac-label, .avatar-card-mini .ac-label { display: none; }
 }
