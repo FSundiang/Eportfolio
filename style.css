@@ -1257,6 +1257,7 @@ img, video { height: auto; }
   margin: 0 auto;
 }
 .lightbox-video { background: #000; }
+.lightbox-img, .lightbox-video { flex-shrink: 0; }
 .lightbox-caption { flex-shrink: 0; }
 
 /* Certificates: explicit ratio so the HTML height attribute can't squash/stretch */
@@ -1297,7 +1298,6 @@ img, video { height: auto; }
 
   /* less aggressive cropping of screenshots / certificates */
   .project-thumb { aspect-ratio: 16 / 10; }
-  .cert-image    { aspect-ratio: 16 / 10; }
 
   .lightbox-close { top: 12px; right: 12px; width: 40px; height: 40px; z-index: 2; }
   .lightbox-img, .lightbox-video { max-width: 94vw; max-height: 74vh; max-height: 74dvh; }
@@ -1313,4 +1313,21 @@ img, video { height: auto; }
 @media (max-width: 380px) {
   .avatar-wrap { width: min(240px, 68vw); }
   .avatar-card-main .ac-label, .avatar-card-mini .ac-label { display: none; }
+}
+
+/* ── Certificates & project cards on tablet / phone: full-width media, nothing cut off ── */
+@media (max-width: 1024px) {
+  .cert-card, .project-card { min-width: 0; }
+  .cert-image, .project-thumb { width: 100%; }
+
+  /* show the WHOLE certificate (portrait or landscape) at the card's full width */
+  .cert-image {
+    aspect-ratio: 310 / 148;            /* fallback while loading */
+    aspect-ratio: auto 310 / 148;        /* then the file's own ratio */
+    height: auto; object-fit: contain; background: var(--surface);
+  }
+
+  /* screenshots start from the top of the page instead of a random middle slice */
+  .project-thumb img.project-thumb-img { object-position: top center; }
+  .project-thumb-img { width: 100%; height: 100%; }
 }
