@@ -317,17 +317,22 @@ const HeroScene = (function () {
     dragging: false, lastX: 0, lastT: 0,
     visible: true, running: false, last: 0, t: 0,
   };
-  const M = { w: 320, h: 400, Rx: 190, Rz: 136, cy: 264, cx: 0 };
+  const M = { w: 320, h: 400, Rx: 190, Rz: 136, cy: 264, cx: 0, opMin: 0.38 };
 
   function measure() {
     M.w = stage.offsetWidth;  M.h = stage.offsetHeight;
     const r = scene.getBoundingClientRect();
     M.cx = r.left + r.width / 2;
     const half = Math.min(M.cx, window.innerWidth - M.cx);
-    const chipHalf = (chips[0] && chips[0].offsetWidth ? chips[0].offsetWidth : 90) / 2;
-    M.Rx = Math.max(60, Math.min(M.w * 0.66, half - chipHalf - 10));   // never wider than the viewport allows
+
+    // size the ring from the WIDEST chip (not just the first) so none clip at the screen edge
+    const maxHalf = Math.max(45, ...chips.map(c => c.offsetWidth / 2)) * 1.12;   // 1.12 ≈ front-chip scale + perspective
+    const room    = half - maxHalf - 8;                                           // space left inside the viewport
+    const want    = Math.max(M.w * 0.66, M.w * 0.5 + maxHalf * 0.6);              // clear the portrait's edge
+    M.Rx = Math.max(56, Math.min(want, room));
     M.Rz = M.Rx * 0.72;
     M.cy = M.h * 0.66;
+    M.opMin = window.innerWidth <= 1024 ? 0.62 : 0.38;                            // back chips stay readable on touch screens
   }
 
   function scrollProgress() {
@@ -353,7 +358,7 @@ const HeroScene = (function () {
       const z = Math.sin(a) * M.Rz * spread;
       const y = M.cy + z * 0.2 - p * 18;              // tilted ring: front sits lower, back higher
       const depth = (Math.sin(a) + 1) / 2;            // 0 = behind, 1 = in front
-      chips[i].style.opacity = (0.38 + 0.62 * depth).toFixed(3);
+      chips[i].style.opacity = (M.opMin + (1 - M.opMin) * depth).toFixed(3);
       chips[i].style.transform =
         `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) translate(-50%, -50%) scale(${(0.9 + 0.16 * depth).toFixed(3)})`;
     }
