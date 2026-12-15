@@ -316,7 +316,20 @@ const HeroScene = (function () {
   chips.forEach(c => layer.appendChild(c));
   const PERSP = 1250, DEG = Math.PI / 180;
   const N     = chips.length;
-  const BASE_SPIN = 0.32;                 // rad/s idle orbit speed
+  const BASE_SPIN = 0.32;                 // rad/s idle orbit speed (desktop + tablet)
+
+  /* MOBILE CAROUSEL (phones only, <= 768px): after the page has loaded the chips fade in and
+     circle the portrait at a steady speed, all of them always visible, and keep going for as
+     long as the home page is on screen. Swipe to spin them faster / the other way. */
+  const mobileMQ    = window.matchMedia('(max-width: 768px)');
+  const isMobile    = () => mobileMQ.matches;
+  const MOBILE_SPIN = 0.6;                // rad/s  ≈ one lap every ~10.5 s
+  let   spinStart   = 0;                  // timestamp the carousel was released (0 = not yet)
+  const releaseCarousel = () => { if (!spinStart) { spinStart = performance.now(); ensure(); } };
+  const afterLoad = () => setTimeout(releaseCarousel, 900);          // let the hero intro finish first
+  if (document.readyState === 'complete') afterLoad();
+  else window.addEventListener('load', afterLoad, { once: true });
+  setTimeout(releaseCarousel, 4500);                                  // safety net if 'load' is slow
   const fine  = () => finePointerMQ.matches;
 
   const S = {
@@ -326,8 +339,10 @@ const HeroScene = (function () {
     p: 0,                 // eased scroll progress 0 → 1
     dragging: false, lastX: 0, lastT: 0,
     visible: true, running: false, last: 0, t: 0,
+    intro: 1,             // mobile carousel fade-in / speed ramp 0 → 1
   };
   const M = { w: 320, h: 400, Rx: 190, Rz: 136, cy: 264, cx: 0, opMin: 0.38 };
+  S.intro = isMobile() ? 0 : 1;
 
   function measure() {
     M.w = stage.offsetWidth;  M.h = stage.offsetHeight;
@@ -345,8 +360,8 @@ const HeroScene = (function () {
     const want    = Math.max(M.w * 0.66, M.w * 0.5 + maxHalf * 0.6);              // clear the portrait's edge
     M.Rx = Math.max(56, Math.min(want, room));
     M.Rz = M.Rx * 0.72;
-    M.cy = M.h * 0.66;
-    M.opMin = window.innerWidth <= 1024 ? 0.62 : 0.38;                            // back chips stay readable on touch screens
+    M.cy = M.h * (isMobile() ? 0.58 : 0.66);          // mobile: ring crosses the middle, clear of both cards
+    M.opMin = isMobile() ? 0.45 : (window.innerWidth <= 1024 ? 0.62 : 0.38);                            // back chips stay readable on touch screens
   }
 
   function scrollProgress() {
@@ -365,6 +380,7 @@ const HeroScene = (function () {
       `scale(${(1 - p * 0.17).toFixed(4)})`;
     scene.style.opacity = (1 - clamp(p * 1.15) * 0.92).toFixed(3);
 
+    const mob = isMobile();
     const spread = 1 + p * 0.55;                      // orbit blooms outward on scroll
     const sc  = 1 - p * 0.17;                         // same scale / lift the stage gets
     const ty  = bob - p * 46;
@@ -374,7 +390,7 @@ const HeroScene = (function () {
       const a = S.angle + (i * Math.PI * 2) / N;
       const x = Math.cos(a) * M.Rx * spread;
       const z = Math.sin(a) * M.Rz * spread;
-      const y = M.cy + z * 0.2 - p * 18 - M.h / 2;    // tilted ring, relative to the stage centre
+      const y = M.cy + z * (mob ? 0.26 : 0.2) - p * 18 - M.h / 2;   // tilted ring, relative to the stage centre
       const depth = (Math.sin(a) + 1) / 2;            // 0 = behind, 1 = in front
 
       // rotate with the stage's tilt, then apply perspective (flat 2D projection of the 3D ring)
@@ -385,10 +401,12 @@ const HeroScene = (function () {
       const f  = PERSP / (PERSP - zr * sc);
       const X  = M.w / 2 + xr * sc * f;
       const Y  = M.h / 2 + yr * sc * f + ty;
-      const s  = (0.9 + 0.16 * depth) * sc * f;
+      // carousel depth cue on phones: far chips smaller + fainter, near chips bigger + solid
+      const s  = (mob ? 0.70 + 0.28 * depth : 0.9 + 0.16 * depth) * sc * f;
 
-      chips[i].style.opacity = (M.opMin + (1 - M.opMin) * depth).toFixed(3);
-      chips[i].style.zIndex  = zr > 0 ? 3 : -1;       // in front of / behind the portrait
+      chips[i].style.opacity = ((M.opMin + (1 - M.opMin) * depth) * (mob ? S.intro : 1)).toFixed(3);
+      // desktop/tablet: far chips tuck behind the portrait.  phones: every chip stays visible, nearest on top
+      chips[i].style.zIndex  = mob ? 3 + Math.round(depth * 5) : (zr > 0 ? 3 : -1);
       chips[i].style.transform =
         `translate(${X.toFixed(1)}px, ${Y.toFixed(1)}px) translate(-50%, -50%) scale(${s.toFixed(3)})`;
     }
@@ -420,9 +438,16 @@ const HeroScene = (function () {
     S.rx = lerp(S.rx, S.tRx, k);
     S.ry = lerp(S.ry, S.tRy, k);
 
+    // mobile carousel: hidden until the page has loaded, then fades in while the spin eases up to speed
+    if (isMobile()) {
+      const k0 = spinStart ? clamp((now - spinStart) / 1400) : 0;
+      S.intro = reduced ? (spinStart ? 1 : 0) : 1 - Math.pow(1 - k0, 3);
+    } else S.intro = 1;
+    const spin = isMobile() ? MOBILE_SPIN * S.intro : BASE_SPIN;
+
     // orbit: idle spin + drag inertia
     if (!S.dragging) {
-      S.angle += ((reduced ? 0 : BASE_SPIN) + S.vel) * dt;
+      S.angle += ((reduced ? 0 : spin) + S.vel) * dt;
       S.vel *= Math.exp(-dt * 2.2);
       if (Math.abs(S.vel) < 0.001) S.vel = 0;
     }
