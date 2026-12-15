@@ -305,6 +305,16 @@ const HeroScene = (function () {
   const frame = $('.avatar-frame', stage);
   const cue   = $('.scroll-cue', hero);
   const chips = $$('.orbit-chip', stage);
+
+  /* Chips live in a flat 2D layer BESIDE the 3D stage. Safari/WebKit is unreliable with
+     backdrop-filter + translateZ inside preserve-3d, so the orbit is projected by hand
+     below and front/back ordering is done with z-index instead of 3D depth. */
+  const layer = document.createElement('div');
+  layer.className = 'orbit-layer';
+  layer.setAttribute('aria-hidden', 'true');
+  scene.insertBefore(layer, stage);
+  chips.forEach(c => layer.appendChild(c));
+  const PERSP = 1250, DEG = Math.PI / 180;
   const N     = chips.length;
   const BASE_SPIN = 0.32;                 // rad/s idle orbit speed
   const fine  = () => finePointerMQ.matches;
@@ -321,6 +331,10 @@ const HeroScene = (function () {
 
   function measure() {
     M.w = stage.offsetWidth;  M.h = stage.offsetHeight;
+    layer.style.left   = stage.offsetLeft + 'px';
+    layer.style.top    = stage.offsetTop  + 'px';
+    layer.style.width  = M.w + 'px';
+    layer.style.height = M.h + 'px';
     const r = scene.getBoundingClientRect();
     M.cx = r.left + r.width / 2;
     const half = Math.min(M.cx, window.innerWidth - M.cx);
@@ -352,15 +366,31 @@ const HeroScene = (function () {
     scene.style.opacity = (1 - clamp(p * 1.15) * 0.92).toFixed(3);
 
     const spread = 1 + p * 0.55;                      // orbit blooms outward on scroll
+    const sc  = 1 - p * 0.17;                         // same scale / lift the stage gets
+    const ty  = bob - p * 46;
+    const ry  = (S.ry - p * 40) * DEG, rx = (S.rx + p * 9) * DEG;
+    const cRy = Math.cos(ry), sRy = Math.sin(ry), cRx = Math.cos(rx), sRx = Math.sin(rx);
     for (let i = 0; i < N; i++) {
       const a = S.angle + (i * Math.PI * 2) / N;
       const x = Math.cos(a) * M.Rx * spread;
       const z = Math.sin(a) * M.Rz * spread;
-      const y = M.cy + z * 0.2 - p * 18;              // tilted ring: front sits lower, back higher
+      const y = M.cy + z * 0.2 - p * 18 - M.h / 2;    // tilted ring, relative to the stage centre
       const depth = (Math.sin(a) + 1) / 2;            // 0 = behind, 1 = in front
+
+      // rotate with the stage's tilt, then apply perspective (flat 2D projection of the 3D ring)
+      const z1 = -x * sRy + z * cRy;
+      const xr =  x * cRy + z * sRy;
+      const yr =  y * cRx - z1 * sRx;
+      const zr =  y * sRx + z1 * cRx;
+      const f  = PERSP / (PERSP - zr * sc);
+      const X  = M.w / 2 + xr * sc * f;
+      const Y  = M.h / 2 + yr * sc * f + ty;
+      const s  = (0.9 + 0.16 * depth) * sc * f;
+
       chips[i].style.opacity = (M.opMin + (1 - M.opMin) * depth).toFixed(3);
+      chips[i].style.zIndex  = zr > 0 ? 3 : -1;       // in front of / behind the portrait
       chips[i].style.transform =
-        `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) translate(-50%, -50%) scale(${(0.9 + 0.16 * depth).toFixed(3)})`;
+        `translate(${X.toFixed(1)}px, ${Y.toFixed(1)}px) translate(-50%, -50%) scale(${s.toFixed(3)})`;
     }
 
     // intro copy lifts away and fades
@@ -452,6 +482,9 @@ const HeroScene = (function () {
   window.addEventListener('scroll', ensure, { passive: true });
   window.addEventListener('resize', () => { measure(); ensure(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); ensure(); });
+
+  if ('ResizeObserver' in window) new ResizeObserver(() => { measure(); ensure(); }).observe(stage);
+  window.addEventListener('orientationchange', () => setTimeout(() => { measure(); ensure(); }, 250));
 
   measure();
   S.angle = -Math.PI / 2 + 0.4;

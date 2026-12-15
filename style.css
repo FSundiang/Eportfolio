@@ -513,15 +513,15 @@ main .reveal {
 }
 
 /* Orbiting tech chips — positions are driven by script.js */
+.orbit-layer { position: absolute; pointer-events: none; }   /* flat 2D layer; chips are placed by script.js */
 .orbit-chip {
-  position: absolute; left: 50%; top: 0;
+  position: absolute; left: 0; top: 0;
   display: inline-flex; align-items: center; gap: 7px;
   padding: 7px 14px; border-radius: 100px; white-space: nowrap;
   font-family: 'Inter Tight', sans-serif; font-size: .74rem; font-weight: 600;
   color: var(--text-primary);
-  background: var(--surface-glass-strong);
+  background: rgba(246,233,205,.95);
   border: 1px solid var(--border-highlight);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 8px 24px rgba(68,45,28,.22);
   pointer-events: none; will-change: transform, opacity;
   transform: translate(-50%, -50%);
@@ -1373,4 +1373,17 @@ img, video { height: auto; }
 @media (max-width: 380px) {
   .orbit-chip { font-size: .62rem; padding: 4px 9px; }
   .avatar-wrap { width: min(210px, 60vw); }
+}
+
+/* ----------------------------------------------------------------
+   19. SAFARI / TOUCH SAFETY for the 3D hero
+   backdrop-filter and blend modes inside the preserve-3d portrait stage can
+   make elements vanish or flicker on iOS/WebKit, so touch devices skip them.
+---------------------------------------------------------------- */
+@media (hover: none), (max-width: 1024px) {
+  .avatar-card {
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    background: rgba(246,233,205,.96);
+  }
+  .avatar-frame::after { mix-blend-mode: normal; }
 }
