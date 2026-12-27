@@ -1008,3 +1008,18 @@ form button:disabled {
   .vl b { font-size: 1.125rem; }
   .em { font-size: 1.125rem; }
 }
+
+/* small phones: iPhone SE, X, XS and similar */
+@media (max-width: 1024px) {
+  .tr h2 span.w { display: inline-block; }
+}
+@media (max-width: 640px) {
+  h2.d { font-size: min(3rem, 13vw); }
+  .tr { padding-top: 6rem; gap: 1rem; }
+  .tr h2 { font-size: clamp(1.4rem, 7vw, 1.75rem); margin: 0; }
+  .tr p { font-size: 1rem; }
+  /* photo takes the space left under the text, so they never overlap */
+  .pt { position: relative; left: auto; bottom: auto; translate: none; flex: 1 0 17rem; width: 100%; height: auto; margin-top: 1rem; }
+  .pt img { position: absolute; inset: 0; }
+  .cue { display: none; }
+}
