@@ -136,7 +136,7 @@
         t: "Legacy JavaScript Algorithms and Data Structures V7",
         i: "freeCodeCamp",
         d: "March 2024",
-        m: "certificates/Legacy JavaScript Algorithms and Data Structures V7.png",
+        m: "certificates/Legacy JavaScript Algorithms and Data Structure V7.png",
         l: "https://www.freecodecamp.org/certification/sundiang-francis-carl-a/javascript-algorithms-and-data-structures",
       },
       {
