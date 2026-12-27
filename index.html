@@ -1,919 +1,240 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Francis Sundiang | UI/UX Designer & Front-End Developer</title>
-<meta name="description" content="Francis Carl Sundiang — UI/UX Designer and Front-End Developer from Pampanga, Philippines. Specialising in Angular, TypeScript, Figma, and responsive web design."/>
-<meta name="keywords" content="UI/UX Designer, Front-End Developer, Angular, TypeScript, Figma, Web Developer Philippines, Portfolio, Francis Sundiang, BSIT"/>
-<meta name="author" content="Francis Carl Sundiang"/>
-<meta name="robots" content="index, follow"/>
-<meta property="og:type" content="website"/>
-<meta property="og:title" content="Francis Sundiang | UI/UX Designer & Front-End Developer"/>
-<meta property="og:description" content="User-centered designs and responsive web interfaces built with Angular, TypeScript, and Figma."/>
-<meta property="og:image" content="certificates/logo2.png"/>
-<meta property="og:locale" content="en_PH"/>
-<meta property="og:site_name" content="Francis Sundiang Portfolio"/>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Francis Carl Sundiang",
-  "jobTitle": "UI/UX Designer and Front-End Developer",
-  "description": "UI/UX Designer and Front-End Developer creating user-centered, responsive web experiences.",
-  "address": { "@type": "PostalAddress", "addressLocality": "Pampanga", "addressCountry": "PH" },
-  "sameAs": [
-    "https://github.com/FSundiang",
-    "https://www.linkedin.com/in/francis-sundiang-88b35533b/",
-    "https://www.behance.net/Francis-Sundiang"
-  ],
-  "knowsAbout": ["UI/UX Design","Angular","TypeScript","JavaScript","Figma","Front-End Development","CSS","HTML"]
-}
-</script>
-<link rel="icon" type="image/png" href="certificates/logo2.png"/>
-<link rel="apple-touch-icon" href="certificates/logo2.png"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="style.css?v=4"/>
-<noscript><style>.reveal{opacity:1!important;translate:none!important;rotate:none!important;scale:none!important}</style></noscript>
-</head>
-<body>
-
-<!-- Custom Cursor -->
-<div id="cursor" aria-hidden="true"></div>
-<div id="cursor-ring" aria-hidden="true"></div>
-
-<!-- Ambient Background -->
-<div class="ambient-wrap" aria-hidden="true">
-  <div class="blob blob1"></div>
-  <div class="blob blob2"></div>
-  <div class="blob blob3"></div>
-</div>
-
-<!-- Skip Link -->
-<a href="#main-content" class="skip-link">Skip to content</a>
-
-<!-- Navigation -->
-<nav aria-label="Main navigation">
-  <div class="nav-inner">
-    <div class="logo" onclick="navigate('about')" role="button" tabindex="0" aria-label="Francis Sundiang — home">
-      FS<span>.</span>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Francis Sundiang | UI/UX Designer & Front-End Developer</title>
+    <meta
+      name="description"
+      content="Francis Carl Sundiang — UI/UX Designer and Front-End Developer from Pampanga, Philippines. Specialising in Angular, TypeScript, Figma, and responsive web design."
+    />
+    <meta name="author" content="Francis Carl Sundiang" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Francis Carl Sundiang",
+        "jobTitle": "UI/UX Designer and Front-End Developer",
+        "description": "UI/UX Designer and Front-End Developer creating user-centered, responsive web experiences.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Pampanga",
+          "addressCountry": "PH"
+        },
+        "sameAs": [
+          "https://github.com/FSundiang",
+          "https://www.linkedin.com/in/francis-sundiang-88b35533b/",
+          "https://www.behance.net/Francis-Sundiang"
+        ],
+        "knowsAbout": [
+          "UI/UX Design",
+          "Angular",
+          "TypeScript",
+          "JavaScript",
+          "Figma",
+          "Front-End Development",
+          "CSS",
+          "HTML"
+        ]
+      }
+    </script>
+    <link rel="icon" href="certificates/logo2.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Onest:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="pre">
+      <span class="d" style="font-size: 1.75rem; line-height: 1">Francis Carl Sundiang</span
+      ><span class="d" style="font-size: 7.5rem; line-height: 1"
+        ><span id="pn">0</span><b>%</b></span
+      >
     </div>
-    <div class="nav-links" id="nav-links" role="menubar">
-      <button class="nav-btn active" id="nav-about"    onclick="navigate('about')"    role="menuitem" aria-current="page">About Me</button>
-      <button class="nav-btn"        id="nav-certs"    onclick="navigate('certs')"    role="menuitem">Certifications</button>
-      <button class="nav-btn"        id="nav-projects" onclick="navigate('projects')" role="menuitem">Projects</button>
-      <button class="nav-btn"        id="nav-contact"  onclick="navigate('contact')"  role="menuitem">Contact</button>
-    </div>
-    <button class="hamburger" id="hamburger" onclick="toggleMenu()"
-            aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-
-<main id="main-content">
-
-  <!-- ════════════════════════════════════════
-       ABOUT PAGE
-       ════════════════════════════════════════ -->
-  <section class="page active" id="page-about" aria-label="About Francis Sundiang">
-
-    <!-- Hero -->
-    <div class="about-hero">
-      <div class="hero-left">
-        <div class="hero-tag">
-          <span class="tag-dot" aria-hidden="true"></span>
-          Available for opportunities
+    <header id="hd">
+      <nav aria-label="Main">
+        <a class="lg" href="#top"><b>FS</b><span>Francis Carl Sundiang</span></a>
+        <ul>
+          <li><a href="#story">About</a></li>
+          <li><a href="#ventures">Projects</a></li>
+          <li><a href="#impact">Numbers</a></li>
+          <li><a href="#voices">Certifications</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="bg" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+      </nav>
+      <div id="mm">
+        <a style="--i: 0" href="#story">About</a><a style="--i: 1" href="#ventures">Projects</a
+        ><a style="--i: 2" href="#impact">Numbers</a
+        ><a style="--i: 3" href="#voices">Certifications</a
+        ><a style="--i: 4" href="#contact">Contact</a>
+      </div>
+    </header>
+    <main>
+      <section id="top">
+        <div class="tr">
+          <h2 class="d">
+            <span class="hr sp" data-m="w" style="--d: 0ms">UI/UX Designer</span
+            ><span class="hr sp" data-m="w" style="--d: 80ms">Front-End Developer</span
+            ><span class="hr sp" data-m="w" style="--d: 160ms">BS Information Technology</span>
+          </h2>
+          <p class="hr fu" style="--d: 400ms">
+            I'm Francis Carl Sundiang, a UI/UX Designer and Front-End Developer who creates
+            user-centered designs and responsive web interfaces that are both visually compelling
+            and easy to use.
+          </p>
         </div>
-
-        <h1 class="hero-name">
-          Francis Carl<br>
-          <em>Sundiang</em>
+        <div class="pt"><img src="certificates/barong.png" alt="Francis Carl Sundiang" /></div>
+        <div class="fd"></div>
+        <h1 class="d" aria-label="Francis Sundiang">
+          <span class="hr sp" data-m="c" style="--st: 52ms">Francis</span
+          ><span class="hr sp" data-m="c" style="--st: 52ms; --d: 240ms">Sundiang</span>
         </h1>
-
-        <div class="hero-role" aria-label="Roles">
-          <span class="hero-role-tag">UI/UX Designer</span>
-          <span class="hero-role-sep" aria-hidden="true">·</span>
-          <span class="hero-role-tag">Front-End Developer</span>
-          <span class="hero-role-sep" aria-hidden="true">·</span>
-          <span class="hero-role-tag">BS Information Technology</span>
+        <p class="cue eb hr fu" style="--d: 900ms">Scroll to enter</p>
+      </section>
+      <section class="mq" aria-label="Skills">
+        <div>
+          <span>UI/UX Design</span><span>Front-End Development</span><span>Angular</span
+          ><span>TypeScript</span><span>Figma</span><span>Responsive Web</span
+          ><span>UI/UX Design</span><span>Front-End Development</span><span>Angular</span
+          ><span>TypeScript</span><span>Figma</span><span>Responsive Web</span>
         </div>
-
-        <p class="hero-desc">I'm Francis Carl Sundiang, a UI/UX Designer and Front-End Developer who creates user-centered designs and responsive web interfaces that are both visually compelling and easy to use.</p>
-
-        <div class="hero-cta">
-          <button class="btn-primary" onclick="navigate('projects')" aria-label="Explore my projects">
-            <span>▶</span> Explore My Projects
-          </button>
-          <button class="btn-ghost" onclick="navigate('contact')" aria-label="Get in touch">
-            <span>✉</span> Get In Touch
-          </button>
-          <a href="certificates/Resume_Sundiang.pdf" download="Sundiang_CV.pdf" class="btn-cv" aria-label="Download CV">
-            <span class="btn-cv-icon">⬇</span> Download CV
-          </a>
+      </section>
+      <section id="story">
+        <div class="gr">
+          <div>
+            <p class="eb">About Me</p>
+            <h2 class="d sp" data-m="w">UI/UX Designer &amp; Front-End Developer</h2>
+            <p class="lead fu">
+              I'm Francis Carl Sundiang, a UI/UX Designer and Front-End Developer who creates
+              user-centered designs and responsive web interfaces that are both visually compelling
+              and easy to use.
+            </p>
+            <p class="lead fu" style="margin-top: 1rem">
+              <a
+                href="certificates/Resume_Sundiang.pdf"
+                download="Sundiang_CV.pdf"
+                style="color: var(--fg); border-bottom: 1px solid var(--ac)"
+                >Download CV ↓</a
+              >
+            </p>
+          </div>
+          <ul class="sk" id="sk"></ul>
         </div>
-      </div>
-
-      <div class="hero-right">
-        <!-- Interactive 3D scene: pointer tilts it, dragging spins the tech orbit, scrolling pulls it apart -->
-        <div class="scene" id="hero-scene">
-          <div class="avatar-wrap" id="hero-stage">
-            <div class="avatar-glow-ring" aria-hidden="true"></div>
-
-            <div class="avatar-frame" role="img" aria-label="Francis Carl Sundiang portrait">
-              <div class="portrait-wrap">
-                <img src="certificates/barong.jpg" alt="Francis Carl Sundiang" width="320" height="400" loading="eager" draggable="false"/>
-                <div class="portrait-overlay" aria-hidden="true"></div>
-              </div>
-            </div>
-
-          <span class="orbit-chip" aria-hidden="true">Angular</span>
-          <span class="orbit-chip" aria-hidden="true">TypeScript</span>
-          <span class="orbit-chip" aria-hidden="true">JavaScript</span>
-          <span class="orbit-chip" aria-hidden="true">HTML5</span>
-          <span class="orbit-chip" aria-hidden="true">CSS3</span>
-          <span class="orbit-chip" aria-hidden="true">Figma</span>
-          <span class="orbit-chip" aria-hidden="true">Node.js</span>
-          <span class="orbit-chip" aria-hidden="true">MySQL</span>
-
-            <div class="avatar-card avatar-card-main">
-              <div class="ac-dot" aria-hidden="true"></div>
-              <div>
-                <div class="ac-label">Status</div>
-                <div class="ac-value">Open to Opportunities</div>
-              </div>
-            </div>
-            <div class="avatar-card avatar-card-mini">
-              <span aria-hidden="true">🎓</span>
-              <div>
-                <div class="ac-label">Degree</div>
-                <div class="ac-value">BSIT Web Development</div>
-              </div>
-            </div>
+      </section>
+      <section id="ventures">
+        <div class="hd">
+          <div>
+            <p class="eb">Featured Projects</p>
+            <h2 class="d sp" data-m="w">A collection of my works</h2>
           </div>
-          <p class="scene-hint" aria-hidden="true"></p>
+          <p
+            class="eb"
+            style="max-width: 30ch; text-align: right; text-transform: none; letter-spacing: 0.02em"
+          >
+            A collection of my personal works and projects built for clients.
+          </p>
         </div>
-      </div>
-
-      <div class="scroll-cue" aria-hidden="true"><span>Scroll</span><i></i></div>
-    </div><!-- /about-hero -->
-
-    <!-- Stats -->
-    <div class="stats-row" aria-label="Portfolio statistics">
-      <div class="stat-item reveal">
-        <div class="stat-num" aria-label="4 plus projects completed">4<span>+</span></div>
-        <div class="stat-label">Projects Completed</div>
-      </div>
-      <div class="stat-divider" aria-hidden="true"></div>
-      <div class="stat-item reveal" style="animation-delay:.08s">
-        <div class="stat-num" aria-label="12 plus certifications">12<span>+</span></div>
-        <div class="stat-label">Certifications</div>
-      </div>
-      <div class="stat-divider" aria-hidden="true"></div>
-      <div class="stat-item reveal" style="animation-delay:.16s">
-        <div class="stat-num" aria-label="100 percent passion">100<span>%</span></div>
-        <div class="stat-label">Passion</div>
-      </div>
-    </div>
-
-    <!-- Skills -->
-    <section class="skills-section" aria-labelledby="skills-title">
-      <div class="section-header">
-        <div class="section-eyebrow">◈ Expertise</div>
-        <h2 class="section-title" id="skills-title">Core <em>Skills</em></h2>
-      </div>
-      <div class="skills-grid">
-
-        <div class="skill-card reveal">
-          <div class="skill-top">
-            <span class="skill-icon" aria-hidden="true">⚡</span>
-            <span class="skill-pct">75%</span>
+        <ul id="pl"></ul>
+      </section>
+      <section id="impact">
+        <p class="eb">By The Numbers</p>
+        <h2 class="d sp" data-m="w">Passion, measured.</h2>
+        <dl>
+          <div class="fu">
+            <dd data-n="4" data-s="+">4+</dd>
+            <dt>Projects Completed</dt>
           </div>
-          <div class="skill-name">Angular / TypeScript</div>
-          <div class="skill-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="Angular / TypeScript — 75%">
-            <div class="skill-fill" style="--w:75%"></div>
+          <div class="fu" style="--d: 110ms">
+            <dd data-n="12" data-s="+">12+</dd>
+            <dt>Certifications</dt>
           </div>
-        </div>
-
-        <div class="skill-card reveal" style="animation-delay:.05s">
-          <div class="skill-top">
-            <span class="skill-icon" aria-hidden="true">🎨</span>
-            <span class="skill-pct">85%</span>
+          <div class="fu" style="--d: 220ms">
+            <dd data-n="100" data-s="%">100%</dd>
+            <dt>Passion</dt>
           </div>
-          <div class="skill-name">UI/UX Design</div>
-          <div class="skill-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="UI/UX Design — 85%">
-            <div class="skill-fill" style="--w:85%"></div>
-          </div>
-        </div>
-
-        <div class="skill-card reveal" style="animation-delay:.10s">
-          <div class="skill-top">
-            <span class="skill-icon" aria-hidden="true">🖌️</span>
-            <span class="skill-pct">80%</span>
-          </div>
-          <div class="skill-name">Figma | Adobe Photoshop</div>
-          <div class="skill-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Figma and Adobe Photoshop — 80%">
-            <div class="skill-fill" style="--w:80%"></div>
-          </div>
-        </div>
-
-        <div class="skill-card reveal" style="animation-delay:.15s">
-          <div class="skill-top">
-            <span class="skill-icon" aria-hidden="true">🛠️</span>
-            <span class="skill-pct">90%</span>
-          </div>
-          <div class="skill-name">HTML</div>
-          <div class="skill-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="HTML — 90%">
-            <div class="skill-fill" style="--w:90%"></div>
-          </div>
-        </div>
-
-        <div class="skill-card reveal" style="animation-delay:.20s">
-          <div class="skill-top">
-            <span class="skill-icon" aria-hidden="true">🎨</span>
-            <span class="skill-pct">80%</span>
-          </div>
-          <div class="skill-name">CSS</div>
-          <div class="skill-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="CSS — 80%">
-            <div class="skill-fill" style="--w:80%"></div>
-          </div>
-        </div>
-
-        <div class="skill-card reveal" style="animation-delay:.25s">
-          <div class="skill-top">
-            <span class="skill-icon" aria-hidden="true">🛠️</span>
-            <span class="skill-pct">80%</span>
-          </div>
-          <div class="skill-name">JavaScript</div>
-          <div class="skill-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="JavaScript — 80%">
-            <div class="skill-fill" style="--w:80%"></div>
-          </div>
-        </div>
-
-        <div class="skill-card reveal" style="animation-delay:.30s">
-          <div class="skill-top">
-            <span class="skill-icon" aria-hidden="true">🗄️</span>
-            <span class="skill-pct">50%</span>
-          </div>
-          <div class="skill-name">SQL Exposure</div>
-          <div class="skill-bar" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-label="SQL Exposure — 50%">
-            <div class="skill-fill" style="--w:50%"></div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Tech Stack -->
-    <section class="tech-stack-section" aria-labelledby="techstack-title">
-      <div class="section-header">
-        <div class="section-eyebrow">◈ Tools</div>
-        <h2 class="section-title" id="techstack-title">Tech <em>Stack</em></h2>
-      </div>
-      <div class="tech-pills" role="list">
-        <span class="tech-pill reveal" role="listitem"><span class="tech-pill-dot" aria-hidden="true"></span>Angular</span>
-        <span class="tech-pill reveal" role="listitem" style="animation-delay:.03s"><span class="tech-pill-dot" aria-hidden="true"></span>TypeScript</span>
-        <span class="tech-pill reveal" role="listitem" style="animation-delay:.06s"><span class="tech-pill-dot" aria-hidden="true"></span>JavaScript</span>
-        <span class="tech-pill reveal" role="listitem" style="animation-delay:.09s"><span class="tech-pill-dot" aria-hidden="true"></span>HTML5</span>
-        <span class="tech-pill reveal" role="listitem" style="animation-delay:.12s"><span class="tech-pill-dot" aria-hidden="true"></span>CSS3</span>
-        <span class="tech-pill reveal" role="listitem" style="animation-delay:.15s"><span class="tech-pill-dot" aria-hidden="true"></span>Figma</span>
-        <span class="tech-pill reveal" role="listitem" style="animation-delay:.18s"><span class="tech-pill-dot" aria-hidden="true"></span>Adobe Photoshop</span>
-        <span class="tech-pill reveal" role="listitem" style="animation-delay:.21s"><span class="tech-pill-dot" aria-hidden="true"></span>Node.js</span>
-        <span class="tech-pill reveal" role="listitem" style="animation-delay:.24s"><span class="tech-pill-dot" aria-hidden="true"></span>MySQL</span>
-        <span class="tech-pill reveal" role="listitem" style="animation-delay:.27s"><span class="tech-pill-dot" aria-hidden="true"></span>PHP</span>
-        <span class="tech-pill reveal" role="listitem" style="animation-delay:.30s"><span class="tech-pill-dot" aria-hidden="true"></span>Flutter / Dart</span>
-        <span class="tech-pill reveal" role="listitem" style="animation-delay:.33s"><span class="tech-pill-dot" aria-hidden="true"></span>WordPress</span>
-        <span class="tech-pill reveal" role="listitem" style="animation-delay:.36s"><span class="tech-pill-dot" aria-hidden="true"></span>Git / GitHub</span>
-        <span class="tech-pill reveal" role="listitem" style="animation-delay:.39s"><span class="tech-pill-dot" aria-hidden="true"></span>Vercel / Netlify</span>
-      </div>
-    </section>
-
-  </section><!-- /page-about -->
-
-
-  <!-- ════════════════════════════════════════
-       CERTIFICATIONS PAGE
-       ════════════════════════════════════════ -->
-  <section class="page" id="page-certs" aria-label="Certifications">
-    <header class="page-header">
-      <div class="page-eyebrow">◈ Credentials</div>
-      <h2 class="page-title">My <em>Certifications</em></h2>
-      <p class="page-subtitle">A collection of professional certifications and achievements that validate my expertise across various domains.</p>
-    </header>
-
-    <div class="certs-grid">
-
-      <article class="cert-card reveal" style="animation-delay:.05s">
-        <div class="cert-issuer-logo" aria-hidden="true">🌐</div>
-        <img src="certificates/Responsive Web Design V8.jpg"
-             alt="Responsive Web Design certificate from freeCodeCamp, January 2024"
-             class="cert-image" loading="lazy" width="310" height="148" decoding="async"/>
-        <h3 class="cert-title">Responsive Web Design</h3>
-        <div class="cert-issuer">freeCodeCamp</div>
-        <div class="cert-meta">
-          <span class="cert-tag">Responsive</span>
-          <span class="cert-tag">Web Design</span>
-        </div>
-        <div class="cert-footer">
-          <div class="cert-date"><time datetime="2024-01">📅 Jan 2024</time></div>
-          <a href="https://www.freecodecamp.org/certification/Sundiang-Francis-Carl-A/responsive-web-design"
-             class="cert-link" target="_blank" rel="noopener noreferrer"
-             aria-label="View Responsive Web Design credential on freeCodeCamp (opens in new tab)">View Credential →</a>
-        </div>
-      </article>
-
-      <article class="cert-card reveal" style="animation-delay:.10s">
-        <div class="cert-issuer-logo" aria-hidden="true">🔷</div>
-        <img src="certificates/JavaScript Algorithms and Data Structures.jpg"
-             alt="Legacy JavaScript Algorithms and Data Structures certificate from freeCodeCamp, March 2024"
-             class="cert-image" loading="lazy" width="310" height="148" decoding="async"/>
-        <h3 class="cert-title">Legacy JavaScript Algorithms and Data Structures</h3>
-        <div class="cert-issuer">freeCodeCamp</div>
-        <div class="cert-meta">
-          <span class="cert-tag">JavaScript</span>
-        </div>
-        <div class="cert-footer">
-          <div class="cert-date"><time datetime="2024-03">📅 March 2024</time></div>
-          <a href="https://www.freecodecamp.org/certification/Sundiang-Francis-Carl-A/javascript-algorithms-and-data-structures"
-             class="cert-link" target="_blank" rel="noopener noreferrer"
-             aria-label="View JavaScript Algorithms certificate on freeCodeCamp (opens in new tab)">View Credential →</a>
-        </div>
-      </article>
-
-      <article class="cert-card reveal" style="animation-delay:.15s">
-        <div class="cert-issuer-logo" aria-hidden="true">📊</div>
-        <img src="certificates/Figma-Coursera.jpg"
-             alt="Get Started with Figma certificate from Coursera, October 2023"
-             class="cert-image" loading="lazy" width="310" height="148" decoding="async"/>
-        <h3 class="cert-title">Get Started with Figma</h3>
-        <div class="cert-issuer">Coursera</div>
-        <div class="cert-meta">
-          <span class="cert-tag">Coursera</span>
-        </div>
-        <div class="cert-footer">
-          <div class="cert-date"><time datetime="2023-10">📅 Oct 2023</time></div>
-          <a href="https://www.coursera.org/account/accomplishments/verify/X3NX5TGGW6PQ"
-             class="cert-link" target="_blank" rel="noopener noreferrer"
-             aria-label="View Figma certificate on Coursera (opens in new tab)">View Credential →</a>
-        </div>
-      </article>
-
-      <article class="cert-card reveal" style="animation-delay:.20s">
-        <div class="cert-issuer-logo" aria-hidden="true">🔐</div>
-        <img src="certificates/Google Analytics.jpg"
-             alt="Google Analytics certificate from Google Skillshop, February 2025"
-             class="cert-image" loading="lazy" width="310" height="148" decoding="async"/>
-        <h3 class="cert-title">Google Analytics</h3>
-        <div class="cert-issuer">Google Skillshop</div>
-        <div class="cert-meta">
-          <span class="cert-tag">Analytics</span>
-        </div>
-        <div class="cert-footer">
-          <div class="cert-date"><time datetime="2025-02">📅 Feb 2025</time></div>
-          <a href="https://skillshop.credential.net/b7ac701e-70bd-4e03-ba11-4d1fbd1fe6a6#acc.KGzIrkji"
-             class="cert-link" target="_blank" rel="noopener noreferrer"
-             aria-label="View Google Analytics credential (opens in new tab)">View Credential →</a>
-        </div>
-      </article>
-
-      <article class="cert-card reveal" style="animation-delay:.25s">
-        <div class="cert-issuer-logo" aria-hidden="true">⚙️</div>
-        <img src="certificates/HubSpot SEO II.jpg"
-             alt="HubSpot SEO II certificate, January 2025"
-             class="cert-image" loading="lazy" width="310" height="148" decoding="async"/>
-        <h3 class="cert-title">HubSpot SEO II</h3>
-        <div class="cert-issuer">HubSpot Academy</div>
-        <div class="cert-meta">
-          <span class="cert-tag">HubSpot</span>
-          <span class="cert-tag">SEO II</span>
-        </div>
-        <div class="cert-footer">
-          <div class="cert-date"><time datetime="2025-01">📅 Jan 2025</time></div>
-          <a href="#" class="cert-link" aria-label="HubSpot SEO II credential (link pending)">View Credential →</a>
-        </div>
-      </article>
-
-      <article class="cert-card reveal" style="animation-delay:.28s">
-        <div class="cert-issuer-logo" aria-hidden="true">⚙️</div>
-        <img src="certificates/HubSpot SEO.jpg"
-             alt="HubSpot SEO certificate, January 2025"
-             class="cert-image" loading="lazy" width="310" height="148" decoding="async"/>
-        <h3 class="cert-title">HubSpot SEO</h3>
-        <div class="cert-issuer">HubSpot Academy</div>
-        <div class="cert-meta">
-          <span class="cert-tag">HubSpot</span>
-          <span class="cert-tag">SEO</span>
-        </div>
-        <div class="cert-footer">
-          <div class="cert-date"><time datetime="2025-01">📅 Jan 2025</time></div>
-          <a href="https://app.hubspot.com/academy/48975824/tracks/1069125/exam/award/1069125?language=en"
-             class="cert-link" target="_blank" rel="noopener noreferrer"
-             aria-label="View HubSpot SEO credential (opens in new tab)">View Credential →</a>
-        </div>
-      </article>
-
-      <article class="cert-card reveal" style="animation-delay:.30s">
-        <div class="cert-issuer-logo" aria-hidden="true">📊</div>
-        <img src="certificates/Project Management.jpg"
-             alt="Project Management certificate from Great Learning, September 2025"
-             class="cert-image" loading="lazy" width="310" height="148" decoding="async"/>
-        <h3 class="cert-title">Project Management</h3>
-        <div class="cert-issuer">Great Learning</div>
-        <div class="cert-meta">
-          <span class="cert-tag">Project Management</span>
-        </div>
-        <div class="cert-footer">
-          <div class="cert-date"><time datetime="2025-09">📅 Sept 2025</time></div>
-          <a href="https://www.mygreatlearning.com/certificate/GLJRHTTN?referrer_code=GLEDHH35W8JWO"
-             class="cert-link" target="_blank" rel="noopener noreferrer"
-             aria-label="View Project Management certificate on Great Learning (opens in new tab)">View Credential →</a>
-        </div>
-      </article>
-
-      <article class="cert-card reveal" style="animation-delay:.33s">
-        <div class="cert-issuer-logo" aria-hidden="true">📊</div>
-        <img src="certificates/Leadership Management.jpg"
-             alt="Leadership and Management certificate from Great Learning, September 2025"
-             class="cert-image" loading="lazy" width="310" height="148" decoding="async"/>
-        <h3 class="cert-title">Leadership and Management</h3>
-        <div class="cert-issuer">Great Learning</div>
-        <div class="cert-meta">
-          <span class="cert-tag">Leadership and Management</span>
-        </div>
-        <div class="cert-footer">
-          <div class="cert-date"><time datetime="2025-09">📅 Sept 2025</time></div>
-          <a href="https://www.mygreatlearning.com/certificate/SKDUIRCC?referrer_code=GLEDHH35W8JWO"
-             class="cert-link" target="_blank" rel="noopener noreferrer"
-             aria-label="View Leadership and Management certificate on Great Learning (opens in new tab)">View Credential →</a>
-        </div>
-      </article>
-
-      <article class="cert-card reveal" style="animation-delay:.36s">
-        <div class="cert-issuer-logo" aria-hidden="true">📊</div>
-        <img src="certificates/Fundamentals of UI-UX.jpg"
-             alt="Fundamentals of UI/UX Design certificate from Microsoft on Coursera, April 2026"
-             class="cert-image" loading="lazy" width="310" height="148" decoding="async"/>
-        <h3 class="cert-title">Fundamentals of UI/UX Design</h3>
-        <div class="cert-issuer">Microsoft — Coursera</div>
-        <div class="cert-meta">
-          <span class="cert-tag">UI/UX Design</span>
-          <span class="cert-tag">Microsoft</span>
-        </div>
-        <div class="cert-footer">
-          <div class="cert-date"><time datetime="2026-04">📅 Apr 2026</time></div>
-          <a href="https://coursera.org/share/98faa5c0fdbf19934e9314606382c16b"
-             class="cert-link" target="_blank" rel="noopener noreferrer"
-             aria-label="View Fundamentals of UI/UX Design certificate on Coursera (opens in new tab)">View Credential →</a>
-        </div>
-      </article>
-
-      <article class="cert-card reveal" style="animation-delay:.39s">
-        <div class="cert-issuer-logo" aria-hidden="true">📊</div>
-        <img src="certificates/Designing for User Experience.jpg"
-             alt="Designing for User Experience certificate from Microsoft on Coursera, April 2026"
-             class="cert-image" loading="lazy" width="310" height="148" decoding="async"/>
-        <h3 class="cert-title">Designing for User Experience</h3>
-        <div class="cert-issuer">Microsoft — Coursera</div>
-        <div class="cert-meta">
-          <span class="cert-tag">User Experience</span>
-          <span class="cert-tag">Microsoft</span>
-        </div>
-        <div class="cert-footer">
-          <div class="cert-date"><time datetime="2026-04">📅 Apr 2026</time></div>
-          <a href="https://www.coursera.org/account/accomplishments/verify/9HPS6TFXRQUG"
-             class="cert-link" target="_blank" rel="noopener noreferrer"
-             aria-label="View Designing for User Experience certificate on Coursera (opens in new tab)">View Credential →</a>
-        </div>
-      </article>
-
-    </div>
-  </section><!-- /page-certs -->
-
-
-  <!-- ════════════════════════════════════════
-       PROJECTS PAGE
-       ════════════════════════════════════════ -->
-  <section class="page" id="page-projects" aria-label="Projects portfolio">
-    <header class="page-header">
-      <div class="page-eyebrow">◈ Portfolio</div>
-      <h2 class="page-title">Featured <em>Projects</em></h2>
-      <p class="page-subtitle">A collection of my personal works and projects built for clients.</p>
-    </header>
-
-    <!-- Tabs -->
-    <div class="proj-tabs-wrap">
-      <div class="proj-tabs" role="tablist" aria-label="Project categories">
-        <button class="proj-tab active" id="tab-mine" onclick="switchTab('mine')"
-                role="tab" aria-selected="true" aria-controls="panel-mine">
-          <span class="tab-icon" aria-hidden="true">🛠️</span> My Projects
-        </button>
-        <button class="proj-tab" id="tab-client" onclick="switchTab('client')"
-                role="tab" aria-selected="false" aria-controls="panel-client">
-          <span class="tab-icon" aria-hidden="true">🤝</span> Client Projects
-        </button>
-      </div>
-    </div>
-
-    <!-- MY PROJECTS -->
-    <div class="proj-tab-panel active" id="panel-mine" role="tabpanel" aria-labelledby="tab-mine">
-      <div class="projects-grid">
-
-        <article class="project-card reveal" style="animation-delay:.05s">
-          <div class="project-thumb"
-               onclick="openProjectMedia('certificates/mother-and-child.png','Mother and Child Pharmacy','image')"
-               role="button" tabindex="0" aria-label="Preview Mother and Child Pharmacy project">
-            <img src="certificates/mother-and-child.png"
-                 alt="Mother and Child Pharmacy web application screenshot"
-                 class="project-thumb-img" loading="lazy" width="340" height="200" decoding="async"/>
-            <div class="project-overlay" aria-hidden="true"></div>
-            <span class="project-status status-live">Live</span>
-            <div class="thumb-preview-hint" aria-hidden="true">▶ Preview</div>
-          </div>
-          <div class="project-body">
-            <h3 class="project-title">Mother and Child Pharmacy (Capstone)</h3>
-            <p class="project-desc">Full-stack pharmacy management system (capstone project) built with Angular, Node.js &amp; MySQL.</p>
-            <div class="project-stack">
-              <span class="stack-tag">Angular</span>
-              <span class="stack-tag">Node.js</span>
-              <span class="stack-tag">Figma</span>
-              <span class="stack-tag">MySQL</span>
-            </div>
-            <div class="project-actions">
-              <a href="https://www.motherandchildpharmacy.com/" target="_blank" rel="noopener noreferrer"
-                 class="proj-btn proj-btn-primary" aria-label="View Mother and Child Pharmacy live demo (opens in new tab)">↗ Live Demo</a>
-              <a href="https://github.com/Mayk29/capstone2_medfind_group4" target="_blank" rel="noopener noreferrer"
-                 class="proj-btn proj-btn-secondary" aria-label="View source code on GitHub (opens in new tab)">⌥ GitHub</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card reveal" style="animation-delay:.10s">
-          <div class="project-thumb"
-               onclick="openProjectMedia('certificates/PharmaLanding.png','MediCare','image')"
-               role="button" tabindex="0" aria-label="Preview MediCare project">
-            <img src="certificates/PharmaLanding.png"
-                 alt="MediCare pharmacy landing page screenshot"
-                 class="project-thumb-img" loading="lazy" width="340" height="200" decoding="async"/>
-            <div class="project-overlay" aria-hidden="true"></div>
-            <span class="project-status status-live">Live</span>
-            <div class="thumb-preview-hint" aria-hidden="true">▶ Preview</div>
-          </div>
-          <div class="project-body">
-            <h3 class="project-title">MediCare</h3>
-            <p class="project-desc">Healthcare pharmacy landing page with clean UI design, built with Figma and deployed via Vercel.</p>
-            <div class="project-stack">
-              <span class="stack-tag">Figma</span>
-              <span class="stack-tag">TypeScript</span>
-            </div>
-            <div class="project-actions">
-              <a href="https://pharmacylandingpagedesign.vercel.app/" target="_blank" rel="noopener noreferrer"
-                 class="proj-btn proj-btn-primary" aria-label="View MediCare live demo (opens in new tab)">↗ Live Demo</a>
-              <a href="https://github.com/FSundiang/Pharmacylandingpagedesign" target="_blank" rel="noopener noreferrer"
-                 class="proj-btn proj-btn-secondary" aria-label="View MediCare source on GitHub (opens in new tab)">⌥ GitHub</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card reveal" style="animation-delay:.15s">
-          <div class="project-thumb"
-               onclick="openProjectMedia('certificates/writing-assistant.png','Writing Assistant','image')"
-               role="button" tabindex="0" aria-label="Preview Writing Assistant project">
-            <img src="certificates/writing-assistant.png"
-                 alt="Writing Assistant SaaS landing page screenshot"
-                 class="project-thumb-img" loading="lazy" width="340" height="200" decoding="async"/>
-            <div class="project-overlay" aria-hidden="true"></div>
-            <span class="project-status status-live">Live</span>
-            <div class="thumb-preview-hint" aria-hidden="true">▶ Preview</div>
-          </div>
-          <div class="project-body">
-            <h3 class="project-title">Writing Assistant</h3>
-            <p class="project-desc">AI writing assistant SaaS landing page with modern design system and component hierarchy.</p>
-            <div class="project-stack">
-              <span class="stack-tag">Figma</span>
-              <span class="stack-tag">TypeScript</span>
-            </div>
-            <div class="project-actions">
-              <a href="https://writing-assitant.vercel.app/" target="_blank" rel="noopener noreferrer"
-                 class="proj-btn proj-btn-primary" aria-label="View Writing Assistant live demo (opens in new tab)">↗ Live Demo</a>
-              <a href="https://github.com/FSundiang/writing-assitant" target="_blank" rel="noopener noreferrer"
-                 class="proj-btn proj-btn-secondary" aria-label="View Writing Assistant source on GitHub (opens in new tab)">⌥ GitHub</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card reveal" style="animation-delay:.20s">
-          <div class="project-thumb"
-               onclick="openProjectMedia('certificates/web-assistance.png','Writing Assistance','image')"
-               role="button" tabindex="0" aria-label="Preview Writing Assistance project">
-            <img src="certificates/web-assistance.png"
-                 alt="Web writing assistance landing page screenshot"
-                 class="project-thumb-img" loading="lazy" width="340" height="200" decoding="async"/>
-            <div class="project-overlay" aria-hidden="true"></div>
-            <span class="project-status status-live">Live</span>
-            <div class="thumb-preview-hint" aria-hidden="true">▶ Preview</div>
-          </div>
-          <div class="project-body">
-            <h3 class="project-title">Writing Assistance</h3>
-            <p class="project-desc">Web-based writing assistance landing page showcasing UI/UX design skills and responsive layout.</p>
-            <div class="project-stack">
-              <span class="stack-tag">Figma</span>
-              <span class="stack-tag">TypeScript</span>
-            </div>
-            <div class="project-actions">
-              <a href="https://websiteassitance.vercel.app/" target="_blank" rel="noopener noreferrer"
-                 class="proj-btn proj-btn-primary" aria-label="View Writing Assistance live demo (opens in new tab)">↗ Live Demo</a>
-              <a href="https://github.com/FSundiang/Websiteassitance" target="_blank" rel="noopener noreferrer"
-                 class="proj-btn proj-btn-secondary" aria-label="View Writing Assistance source on GitHub (opens in new tab)">⌥ GitHub</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card reveal" style="animation-delay:.25s">
-          <div class="project-thumb"
-               onclick="openProjectMedia('certificates/band94.png','Band 94','image')"
-               role="button" tabindex="0" aria-label="Preview Band 94 project">
-            <img src="certificates/band94.png"
-                 alt="Band 94 WordPress band website screenshot"
-                 class="project-thumb-img" loading="lazy" width="340" height="200" decoding="async"/>
-            <div class="project-overlay" aria-hidden="true"></div>
-            <span class="project-status status-live">Live</span>
-            <div class="thumb-preview-hint" aria-hidden="true">▶ Preview</div>
-          </div>
-          <div class="project-body">
-            <h3 class="project-title">Band 94</h3>
-            <p class="project-desc">WordPress-powered band website for promoting music, events, and fan engagement.</p>
-            <div class="project-stack">
-              <span class="stack-tag">WordPress</span>
-            </div>
-            <div class="project-actions">
-              <a href="https://band94.wordpress.com/" target="_blank" rel="noopener noreferrer"
-                 class="proj-btn proj-btn-primary" aria-label="View Band 94 live site (opens in new tab)">↗ Live Demo</a>
-              <button class="proj-btn proj-btn-secondary" aria-label="GitHub not available for Band 94">⌥ GitHub</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card reveal" style="animation-delay:.3s">
-          <div class="project-thumb"
-               onclick="openProjectMedia('certificates/exercise.webm','Exercise','video')"
-               role="button" tabindex="0" aria-label="Preview Exercise project">
-            <video autoplay muted loop playsinline class="project-thumb-img" width="340" height="200">
-              <source src="certificates/exercise.webm" type="video/webm">
-            </video>
-            <div class="project-overlay" aria-hidden="true"></div>
-            <span class="project-status status-live">Live</span>
-            <div class="thumb-preview-hint" aria-hidden="true">▶ Preview</div>
-          </div>
-          <div class="project-body">
-            <h3 class="project-title">Exercise app</h3>
-            <p class="project-desc">Website app for tracking workouts and managing fitness goals.</p>
-            <div class="project-stack">
-              <span class="stack-tag">UI/UX</span>
-              <span class="stack-tag">Figma</span>
-            </div>
-            <div class="project-actions">
-              <a href="https://www.behance.net/gallery/248661453/Exercise-app?platform=direct" target="_blank" rel="noopener noreferrer"
-                 class="proj-btn proj-btn-primary" aria-label="View Exercise app live site (opens in new tab)">↗ Live Demo</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card reveal" style="animation-delay:.25s">
-          <div class="project-thumb"
-               onclick="openProjectMedia('certificates/e-commerce.png','E-Commerce app','image')"
-               role="button" tabindex="0" aria-label="Preview E-Commerce app project">
-            <img src="certificates/e-commerce.png"
-                 alt="E-Commerce app UI design screenshot"
-                 class="project-thumb-img" loading="lazy" width="340" height="200" decoding="async"/>
-            <div class="project-overlay" aria-hidden="true"></div>
-            <span class="project-status status-live">Live</span>
-            <div class="thumb-preview-hint" aria-hidden="true">▶ Preview</div>
-          </div>
-          <div class="project-body">
-            <h3 class="project-title">E-Commerce app</h3>
-            <p class="project-desc">Website app for managing online store operations and customer interactions.</p>
-            <div class="project-stack">
-              <span class="stack-tag">UI/UX</span>
-              <span class="stack-tag">Figma</span>
-            </div>
-            <div class="project-actions">
-              <a href="https://www.behance.net/gallery/248661735/E-Commerce?platform=direct" target="_blank" rel="noopener noreferrer"
-                 class="proj-btn proj-btn-primary" aria-label="View E-Commerce app live site (opens in new tab)">↗ Live Demo</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card reveal" style="animation-delay:.30s">
-          <div class="project-thumb"
-               onclick="openProjectMedia('certificates/movie.webm','Movie App','video')"
-               role="button" tabindex="0" aria-label="Preview Movie app project">
-            <video autoplay muted loop playsinline class="project-thumb-img" width="340" height="200">
-              <source src="certificates/movie.webm" type="video/webm">
-            </video>
-            <div class="project-overlay" aria-hidden="true"></div>
-            <span class="project-status status-live">Live</span>
-            <div class="thumb-preview-hint" aria-hidden="true">▶ Preview</div>
-          </div>
-          <div class="project-body">
-            <h3 class="project-title">Movie app</h3>
-            <p class="project-desc">Website app for browsing and managing a movie platform.</p>
-            <div class="project-stack">
-              <span class="stack-tag">UI/UX</span>
-              <span class="stack-tag">Figma</span>
-            </div>
-            <div class="project-actions">
-              <a href="https://www.behance.net/gallery/248662075/Movie-App?platform=direct" target="_blank" rel="noopener noreferrer"
-                 class="proj-btn proj-btn-primary" aria-label="View Movie app live site (opens in new tab)">↗ Live Demo</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card reveal" style="animation-delay:.35s">
-          <div class="project-thumb"
-               onclick="openProjectMedia('certificates/gaming.webm','Gaming App','video')"
-               role="button" tabindex="0" aria-label="Preview Gaming app project">
-            <video autoplay muted loop playsinline class="project-thumb-img" width="340" height="200">
-              <source src="certificates/gaming.webm" type="video/webm">
-            </video>
-            <div class="project-overlay" aria-hidden="true"></div>
-            <span class="project-status status-live">Live</span>
-            <div class="thumb-preview-hint" aria-hidden="true">▶ Preview</div>
-          </div>
-          <div class="project-body">
-            <h3 class="project-title">Gaming app</h3>
-            <p class="project-desc">Website app for browsing and managing a gaming platform.</p>
-            <div class="project-stack">
-              <span class="stack-tag">UI/UX</span>
-              <span class="stack-tag">Figma</span>
-            </div>
-            <div class="project-actions">
-              <a href="https://www.behance.net/gallery/248709885/Gaming-Sample?platform=direct" target="_blank" rel="noopener noreferrer"
-                 class="proj-btn proj-btn-primary" aria-label="View Gaming app live site (opens in new tab)">↗ Live Demo</a>
-              <a href="https://gaming-sample.netlify.app/" target="_blank" rel="noopener noreferrer"
-                 class="proj-btn proj-btn-secondary" aria-label="View Gaming app website (opens in new tab)">↗ Website</a>
-            </div>
-          </div>
-        </article>
-
-      </div>
-    </div><!-- /panel-mine -->
-
-    <!-- CLIENT PROJECTS -->
-    <div class="proj-tab-panel" id="panel-client" role="tabpanel" aria-labelledby="tab-client">
-      <div class="projects-grid">
-
-        <article class="project-card reveal" style="animation-delay:.05s">
-          <div class="project-thumb"
-               onclick="openProjectMedia('vid/To-Do-List.mp4','To-Do List App','video')"
-               role="button" tabindex="0" aria-label="Preview To-Do List App video">
-            <video src="vid/To-Do-List.mp4" class="project-thumb-img"
-                   autoplay loop muted playsinline preload="none"
-                   aria-label="To-Do List App demo video" width="340" height="200"></video>
-            <div class="project-overlay" aria-hidden="true"></div>
-            <span class="project-status status-live">Live</span>
-            <div class="thumb-preview-hint" aria-hidden="true">▶ Preview</div>
-          </div>
-          <div class="project-body">
-            <h3 class="project-title">To-Do List App</h3>
-            <p class="project-desc">Android to-do list application built with Kotlin, featuring persistent local task storage.</p>
-            <div class="project-stack">
-              <span class="stack-tag">Kotlin</span>
-              <span class="stack-tag">Mobile Design</span>
-            </div>
-          </div>
-        </article>
-
-      </div>
-    </div><!-- /panel-client -->
-
-  </section><!-- /page-projects -->
-
-
-  <!-- ════════════════════════════════════════
-       CONTACT PAGE
-       ════════════════════════════════════════ -->
-  <section class="page" id="page-contact" aria-label="Contact Francis Sundiang">
-    <header class="page-header">
-      <div class="page-eyebrow">◈ Let's Connect</div>
-      <h2 class="page-title">Get In <em>Touch</em></h2>
-      <p class="page-subtitle">Have a project in mind or just want to chat? My inbox is always open.</p>
-    </header>
-
-    <div class="contact-layout">
-      <div class="contact-info reveal">
-        <p class="contact-blurb">
-          Whether you're looking to collaborate on an exciting project, need a developer for your team,
-          or simply want to connect — I'd love to hear from you. I typically respond within 24 hours.
-        </p>
-
-        <div class="contact-items">
-          <div class="contact-item">
-            <div class="ci-icon" aria-hidden="true">✉️</div>
+        </dl>
+      </section>
+      <section id="voices">
+        <p class="eb">Credentials</p>
+        <h2 class="d sp" data-m="w">My Certifications</h2>
+        <div class="cb">
+          <ul class="vl" id="vl"></ul>
+          <div class="fp">
             <div>
-              <div class="ci-label">Email</div>
-              <div class="ci-value">
-                <a href="mailto:sundiang.franciscarl@gmail.com" aria-label="Send email to Francis Sundiang">
-                  sundiang.franciscarl@gmail.com
-                </a>
-              </div>
+              <h3 id="ct"></h3>
+              <p class="meta" id="cm"></p>
             </div>
-          </div>
-          <div class="contact-item">
-            <div class="ci-icon" aria-hidden="true">📍</div>
-            <div>
-              <div class="ci-label">Location</div>
-              <div class="ci-value">Pampanga, Philippines</div>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="ci-icon" aria-hidden="true">🕐</div>
-            <div>
-              <div class="ci-label">Response Time</div>
-              <div class="ci-value">Within 24 hours</div>
-            </div>
+            <div class="lq" id="cimg"><img alt="" /></div>
           </div>
         </div>
-
-        <div class="social-row" aria-label="Social media links">
-          <a href="https://github.com/FSundiang" target="_blank" rel="noopener noreferrer"
-             class="social-btn" aria-label="GitHub profile of Francis Sundiang (opens in new tab)">
-            <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/github/default.svg"
-                 alt="GitHub" width="24" height="24"/>
-          </a>
-          <a href="https://www.linkedin.com/in/francis-sundiang-88b35533b/" target="_blank" rel="noopener noreferrer"
-             class="social-btn" aria-label="LinkedIn profile of Francis Sundiang (opens in new tab)">
-            <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/linkedin/default.svg"
-                 alt="LinkedIn" width="24" height="24"/>
-          </a>
-          <a href="https://www.behance.net/Francis-Sundiang" target="_blank" rel="noopener noreferrer"
-             class="social-btn" aria-label="Behance portfolio of Francis Sundiang (opens in new tab)">
-            <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/behance/default.svg"
-                 alt="Behance" width="24" height="24"/>
-          </a>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="gr">
+        <div>
+          <p class="eb">Get In Touch</p>
+          <h2 class="d sp" data-m="w" style="max-width: 18ch">Have a project in mind?</h2>
+          <p class="lead fu">
+            Have a project in mind or just want to chat? My inbox is always open.
+          </p>
+          <a class="em" href="mailto:sundiang.franciscarl@gmail.com"
+            >sundiang.franciscarl@gmail.com<i>↗</i></a
+          >
+          <p class="eb sm" style="margin-top: 2rem">
+            Pampanga, Philippines · Responds within 24 hours
+          </p>
         </div>
+        <form id="f" class="fu" novalidate>
+          <div>
+            <label>First Name<input id="fname" autocomplete="given-name" required /></label
+            ><label>Last Name<input id="lname" autocomplete="family-name" required /></label>
+          </div>
+          <label
+            >Email Address<input id="femail" type="email" autocomplete="email" required /></label
+          ><label>Subject<input id="fsubject" required /></label
+          ><label>Message<textarea id="fmessage" required></textarea></label
+          ><button type="submit">Send Message ✦</button>
+        </form>
       </div>
-
-      <div class="contact-form reveal" style="animation-delay:.15s">
-        <div class="form-title">Send a Message ✦</div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="fname">First Name</label>
-            <input type="text" placeholder="John" id="fname" name="fname"
-                   autocomplete="given-name" required aria-required="true"/>
-          </div>
-          <div class="form-group">
-            <label for="lname">Last Name</label>
-            <input type="text" placeholder="Doe" id="lname" name="lname"
-                   autocomplete="family-name" required aria-required="true"/>
-          </div>
+      <div class="ft">
+        <div>
+          <p class="d" style="font-size: 3.25rem; line-height: 1">Francis Sundiang</p>
+          <p class="eb" style="margin-top: 1rem">UI/UX Designer · Front-End Developer</p>
         </div>
-        <div class="form-group">
-          <label for="femail">Email Address</label>
-          <input type="email" placeholder="john@example.com" id="femail" name="email"
-                 autocomplete="email" required aria-required="true"/>
-        </div>
-        <div class="form-group">
-          <label for="fsubject">Subject</label>
-          <input type="text" placeholder="Project Collaboration" id="fsubject" name="subject"
-                 required aria-required="true"/>
-        </div>
-        <div class="form-group">
-          <label for="fmessage">Message</label>
-          <textarea placeholder="Tell me about your project..." id="fmessage" name="message"
-                    required aria-required="true"></textarea>
-        </div>
-        <button class="form-submit" onclick="submitForm()" type="button"
-                aria-label="Send your message to Francis Sundiang">
-          Send Message ✦
-        </button>
+        <ul>
+          <li>
+            <a href="https://github.com/FSundiang" target="_blank" rel="noopener noreferrer"
+              >GitHub</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.linkedin.com/in/francis-carl-sundiang-88b35533b/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >LinkedIn</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.behance.net/Francis-Sundiang"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Behance</a
+            >
+          </li>
+        </ul>
+        <p class="eb" style="text-transform: uppercase">© 2026 Francis Sundiang</p>
       </div>
+    </footer>
+    <div id="lb" role="dialog" aria-modal="true" aria-label="Certificate" aria-hidden="true">
+      <button class="x" aria-label="Close certificate">✕</button><img alt="" />
     </div>
-  </section><!-- /page-contact -->
-
-</main>
-
-<footer role="contentinfo">
-  <p>Crafted by <span>Francis Sundiang</span> · © 2026</p>
-</footer>
-
-<!-- Toast -->
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<!-- Lightbox -->
-<div class="lightbox" id="lightbox" onclick="closeLightbox()"
-     role="dialog" aria-modal="true" aria-label="Image lightbox">
-  <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close lightbox">✕</button>
-  <div class="lightbox-content" onclick="event.stopPropagation()">
-    <img class="lightbox-img" id="lightbox-img" src="" alt="Project preview"
-         width="880" height="600" style="display:block" decoding="async"/>
-    <video class="lightbox-video" id="lightbox-video" src="" controls autoplay loop muted
-           style="display:none" preload="none" aria-label="Project video preview"></video>
-    <div class="lightbox-caption" id="lightbox-caption" aria-live="polite"></div>
-  </div>
-</div>
-
-<script src="script.js?v=4" defer></script>
-</body>
+    <div id="t" role="status" aria-live="polite"></div>
+    <script src="script.js" defer></script>
+  </body>
 </html>
