@@ -350,7 +350,8 @@
     lastF && lastF.focus({ preventScroll: true });
   }
   cb.forEach((b, i) => {
-    ["mouseenter", "focus"].forEach((e) => b.addEventListener(e, () => show(i)));
+    if (matchMedia("(hover:hover)").matches) b.addEventListener("mouseenter", () => show(i));
+    b.addEventListener("focus", () => show(i));
     b.addEventListener("click", () => {
       show(i);
       openLb(i);
@@ -486,10 +487,7 @@
       document.body.style.overflow = "";
       lenis && lenis.start();
     };
-  if (reduce) {
-    pre.remove();
-    go();
-  } else {
+  { // loading screen shows on every device
     document.body.style.overflow = "hidden";
     lenis && lenis.stop();
     scrollTo(0, 0);
