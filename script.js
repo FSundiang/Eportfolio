@@ -8,6 +8,7 @@
         t: "Mother and Child Pharmacy (Capstone)",
         d: "Full-stack pharmacy management system (capstone project) built with Angular, Node.js &amp; MySQL.",
         s: ["Angular", "Node.js", "Figma", "MySQL"],
+        r: "UI/UX Designer & Front-End Developer", 
         m: "certificates/mother-and-child.png",
         v: false,
         k: "My Project",
@@ -20,6 +21,7 @@
         t: "MediCare",
         d: "Healthcare pharmacy landing page with clean UI design, built with Figma and deployed via Vercel.",
         s: ["Figma", "TypeScript"],
+        r: "UI/UX Designer & Front-End Developer",
         m: "certificates/PharmaLanding.png",
         v: false,
         k: "My Project",
@@ -32,6 +34,7 @@
         t: "Writing Assistant",
         d: "AI writing assistant SaaS landing page with modern design system and component hierarchy.",
         s: ["Figma", "TypeScript"],
+        r: "UI/UX Designer & Front-End Developer",      
         m: "certificates/writing-assistant.png",
         v: false,
         k: "My Project",
@@ -44,6 +47,7 @@
         t: "Writing Assistance",
         d: "Web-based writing assistance landing page showcasing UI/UX design skills and responsive layout.",
         s: ["Figma", "TypeScript"],
+        r: "UI/UX Designer & Front-End Developer",   
         m: "certificates/web-assistance.png",
         v: false,
         k: "My Project",
@@ -56,6 +60,7 @@
         t: "Band 94",
         d: "WordPress-powered band website for promoting music, events, and fan engagement.",
         s: ["WordPress"],
+        r: "WordPress Developer",
         m: "certificates/band94.png",
         v: false,
         k: "My Project",
@@ -65,6 +70,7 @@
         t: "Exercise app",
         d: "Website app for tracking workouts and managing fitness goals.",
         s: ["UI/UX", "Figma"],
+        r: "UI/UX Designer",
         m: "certificates/exercise.webm",
         v: true,
         k: "My Project",
@@ -76,6 +82,7 @@
         t: "E-Commerce app",
         d: "Website app for managing online store operations and customer interactions.",
         s: ["UI/UX", "Figma"],
+        r: "UI/UX Designer", 
         m: "certificates/e-commerce.png",
         v: false,
         k: "My Project",
@@ -87,6 +94,7 @@
         t: "Movie app",
         d: "Website app for browsing and managing a movie platform.",
         s: ["UI/UX", "Figma"],
+        r: "UI/UX Designer", 
         m: "certificates/movie.webm",
         v: true,
         k: "My Project",
@@ -96,6 +104,7 @@
         t: "Gaming app",
         d: "Website app for browsing and managing a gaming platform.",
         s: ["UI/UX", "Figma"],
+        r: "UI/UX Designer", 
         m: "certificates/gaming.webm",
         v: true,
         k: "My Project",
@@ -111,6 +120,7 @@
         t: "To-Do List App",
         d: "Android to-do list application built with Kotlin, featuring persistent local task storage.",
         s: ["Kotlin", "Mobile Design"],
+        r: "Developer",
         m: "vid/To-Do-List.mp4",
         v: true,
         k: "Client Project",
@@ -233,7 +243,7 @@
   ).join("");
   $("#pl").innerHTML = P.map(
     (p, i) =>
-      `<li class="fu" style="--d:${(i % 2) * 120}ms"><article><div class="lq" data-s="28">${p.v ? `<video src="${p.m}" autoplay muted playsinline></video>` : `<img src="${p.m}" alt="${p.t} screenshot" loading="lazy">`}</div><div class="pr"><div><h3>${p.t}</h3><p>${p.d}</p></div><div class="ac">${p.a.map((a) => `<a href="${a[0]}" target="_blank" rel="noopener noreferrer">${a[1].replace(/^[^\w]+/, "")}</a>`).join("")}</div></div><p class="eb sm">${p.k} · ${p.s.join(" / ")}</p></article></li>`,
+      `<li class="fu" style="--d:${(i % 2) * 120}ms"><article><div class="lq" data-s="28">${p.v ? `<video src="${p.m}" autoplay muted playsinline></video>` : `<img src="${p.m}" alt="${p.t} screenshot" loading="lazy">`}</div><div class="pr"><div><h3>${p.t}</h3><p style="color:var(--fg);margin:.25rem 0 .5rem"><span style="color:var(--ac)">Role:</span> ${p.r}</p><p>${p.d}</p></div><div class="ac">${p.a.map((a) => `<a href="${a[0]}" target="_blank" rel="noopener noreferrer">${a[1].replace(/^[^\w]+/, "")}</a>`).join("")}</div></div><p class="eb sm">${p.k} · ${p.s.join(" / ")}</p></article></li>`,
   ).join("");
   $("#vl").innerHTML = C.map(
     (c, i) =>

@@ -62,6 +62,7 @@
           <li><a href="#ventures">Projects</a></li>
           <li><a href="#impact">Numbers</a></li>
           <li><a href="#voices">Certifications</a></li>
+          <li><a href="#feedback">Testimonials</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
         <button class="bg" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -70,7 +71,7 @@
         <a style="--i: 0" href="#story">About</a><a style="--i: 1" href="#ventures">Projects</a
         ><a style="--i: 2" href="#impact">Numbers</a
         ><a style="--i: 3" href="#voices">Certifications</a
-        ><a style="--i: 4" href="#contact">Contact</a>
+        ><a style="--i: 4" href="#feedback">Testimonials</a><a style="--i: 5" href="#contact">Contact</a>
       </div>
     </header>
     <main>
@@ -139,6 +140,52 @@
           </p>
         </div>
         <ul id="pl"></ul>
+      </section>
+      <section id="feedback">
+        <style>
+          #tm { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 1.5rem; margin: 3rem 0 2rem; }
+          #tm li { transition: opacity .8s, transform 1s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i) * 160ms); }
+          #tm.wait li { opacity: 0; transform: perspective(900px) translateY(70px) rotateX(-25deg) scale(.94); }
+          #tm figure { height: 100%; margin: 0; padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem;
+            border: 1px solid var(--ln2); border-radius: 16px;
+            background: radial-gradient(18rem circle at var(--x, 50%) var(--y, -40%), rgba(255, 59, 29, .22), transparent 70%), var(--s);
+            transition: transform .25s ease-out, border-color .25s; }
+          #tm figure:hover { border-color: var(--ac); }
+          #tm blockquote { margin: 0; font-size: 1.125rem; line-height: 1.6; }
+          #tm blockquote::before { content: "“"; display: block; font: 4rem/.8 var(--d); color: var(--ac); }
+          #tm b { display: block; font: 400 1.25rem/1.3 var(--d); text-transform: uppercase; }
+          #tm span, #tm figcaption { color: var(--mu); }
+        </style>
+        <p class="eb">Testimonials</p>
+        <h2 class="d sp" data-m="w">What clients say</h2>
+        <!-- Replace the placeholder text with real feedback from your clients -->
+        <ul id="tm">
+          <li style="--i: 0"><figure><blockquote>I really liked the app you made which is the “TO-DO LIST” , and we didn’t have a hard time analyzing it because you also gave full explanations on how you executed the code. We sincerely appreciate it because it really made things easier for us.</blockquote><figcaption><b>Rhianne Magsino</b><span>Student</span></figcaption></figure></li>
+          <li style="--i: 1"><figure><blockquote>The outcome of the code was really good, I saw how much effort you put into making the app, You coded and made it work quickly, and we really appreciate it.</blockquote><figcaption><b>Hannah Mae Moran</b><span>Student</span></figcaption></figure></li>
+        </ul>
+   
+        <script>
+          (() => {
+            const list = document.getElementById("tm");
+            // cards flip up each time they scroll into view
+            list.classList.add("wait");
+            new IntersectionObserver(([e]) => {
+              if (e.isIntersecting) list.classList.remove("wait");
+              else if (e.boundingClientRect.top > 0) list.classList.add("wait");
+            }, { threshold: 0.15 }).observe(list);
+            // mouse only: tilt the card and move the glow with the cursor
+            if (!matchMedia("(hover: hover)").matches) return;
+            list.querySelectorAll("figure").forEach((c) => {
+              c.onpointermove = (e) => {
+                const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+                c.style.setProperty("--x", x * 100 + "%");
+                c.style.setProperty("--y", y * 100 + "%");
+                c.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 8}deg) rotateY(${(x - 0.5) * 8}deg) translateY(-6px)`;
+              };
+              c.onpointerleave = () => c.removeAttribute("style");
+            });
+          })();
+        </script>
       </section>
       <section id="impact">
         <p class="eb">By The Numbers</p>
